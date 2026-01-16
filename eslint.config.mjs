@@ -1,16 +1,32 @@
-// @ts-check
 import antfu from '@antfu/eslint-config'
+
+// @ts-check
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
   antfu({
-    typescript: true,
     vue: true,
+    typescript: true,
+    formatters: true,
     stylistic: true,
   }, {
     rules: {
       'semi': 'off',
       '@stylistic/no-extra-semi': ['error'],
+      'vue/max-attributes-per-line': ['error', {
+        singleline: {
+          max: 2,
+        },
+        multiline: {
+          max: 1,
+        },
+      }],
+      'ts/no-redeclare': 'off',
+      'ts/consistent-type-definitions': ['error', 'type'],
+      'no-console': ['warn'],
+      'antfu/no-top-level-await': ['off'],
+      'node/prefer-global/process': ['off'],
+      'node/no-process-env': ['error'],
     },
   }),
 )
