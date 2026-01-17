@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useRoute } from '#app'
-import {useFakeParagraphs} from "~/composables/useFakeWords";
+import { useFakeParagraphs } from '~/composables/useFakeWords'
 
 const postId = useRoute().params.id as string
-const { paragraphs } = useFakeParagraphs(parseInt(postId))
+const { paragraphs } = useFakeParagraphs(Number.parseInt(postId))
 </script>
 
 <template>

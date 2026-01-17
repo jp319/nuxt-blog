@@ -1,5 +1,5 @@
+import process from 'node:process'
 import { z } from 'zod'
-import process from 'node:process';
 import tryParseEnv from './try-parse-env'
 
 const EnvSchema = z.object({
