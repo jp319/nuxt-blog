@@ -3,12 +3,19 @@ const randomNumbers = Array.from({ length: 5 }, () => Math.floor(Math.random() *
 </script>
 
 <template>
-  <div class="w-full flex items-center justify-center">
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 p-4">
+  <div class="flex w-full items-center justify-center">
+    <div
+      class="
+        grid grid-cols-1 gap-4 p-4
+        md:grid-cols-5
+      "
+    >
       <div
         v-for="(number, index) in randomNumbers"
         :key="index"
-        class="bg-blue-500 text-white text-center py-6 rounded-lg text-2xl font-bold"
+        class="
+          rounded-lg bg-blue-500 py-6 text-center text-2xl font-bold text-white
+        "
       >
         <NuxtLink :to="`/posts/${number}`">
           {{ number }}

@@ -7,8 +7,8 @@ const { data, pending } = useFetch('/api/foo', {
 </script>
 
 <template>
-  <div class="w-full flex flex-col items-center justify-center">
-    <h1 class="text-4xl font-bold mb-4">
+  <div class="flex w-full flex-col items-center justify-center">
+    <h1 class="mb-4 text-4xl font-bold">
       Foo Page
     </h1>
     <div v-if="pending" class="text-lg">

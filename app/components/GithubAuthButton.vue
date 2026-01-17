@@ -21,9 +21,9 @@ async function signIn() {
     <Icon
       v-if="!loading"
       name="mdi:github"
-      class="h-4 w-4"
+      class="size-4"
     />
-    <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
+    <LoaderCircle v-if="loading" class="size-4 animate-spin" />
   </button>
 </template>
 
