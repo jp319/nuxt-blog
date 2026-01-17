@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
 
+import './lib/env'
+
 export default defineNuxtConfig({
   app: {
     pageTransition: {
@@ -19,6 +21,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     'shadcn-nuxt',
     '@nuxtjs/color-mode',
+    '@nuxt/icon',
+    '@pinia/nuxt',
   ],
   eslint: {
     config: {
@@ -46,5 +50,8 @@ export default defineNuxtConfig({
   },
   colorMode: {
     classSuffix: '',
+  },
+  pinia: {
+    storesDirs: ['./stores/**'],
   },
 })

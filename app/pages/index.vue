@@ -41,6 +41,7 @@ const randomNumbers = Array.from({ length: 5 }, () => Math.floor(Math.random() *
             Go to Counter
           </NuxtLink>
         </UiButton>
+        <GithubAuthButton />
       </UiCardFooter>
     </UiCard>
   </div>

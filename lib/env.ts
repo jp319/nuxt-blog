@@ -1,4 +1,3 @@
-import process from 'node:process'
 import { z } from 'zod'
 import tryParseEnv from './try-parse-env'
 
@@ -7,6 +6,8 @@ const EnvSchema = z.object({
   DATABASE_URL: z.url(),
   BETTER_AUTH_URL: z.url(),
   BETTER_AUTH_SECRET: z.string().min(32),
+  GITHUB_CLIENT_ID: z.string().min(1),
+  GITHUB_CLIENT_SECRET: z.string().min(1),
 })
 
 export type EnvSchema = z.infer<typeof EnvSchema>
