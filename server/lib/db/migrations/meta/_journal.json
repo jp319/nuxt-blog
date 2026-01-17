@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1768621006392,
+      "tag": "0000_clean_bruce_banner",
+      "breakpoints": true
+    }
+  ]
+}
