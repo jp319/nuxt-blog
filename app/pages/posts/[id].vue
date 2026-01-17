@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import { useRoute } from '#app'
+import {useFakeParagraphs} from "~/composables/useFakeWords";
 
 const postId = useRoute().params.id as string
+const { paragraphs } = useFakeParagraphs(parseInt(postId))
 </script>
 
 <template>
-  <UiCard class="w-full max-w-sm mx-auto">
+  <UiCard class="w-full max-w-lg mx-auto my-4">
     <UiCardHeader>
       <UiCardTitle>Post Page</UiCardTitle>
       <UiCardDescription>
         Viewing Post #{{ postId }}
       </UiCardDescription>
     </UiCardHeader>
-    <UiCardContent>
-      <p>This is the content of post #{{ postId }}.</p>
+    <UiCardContent class="space-y-4">
+      <p v-for="(paragraph, index) in paragraphs" :key="index">
+        {{ paragraph }}
+      </p>
     </UiCardContent>
     <UiCardFooter>
       <UiButton as-child variant="link">
