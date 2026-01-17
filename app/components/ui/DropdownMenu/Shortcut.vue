@@ -1,0 +1,43 @@
+<script lang="ts" setup>
+import type { PrimitiveProps } from 'reka-ui'
+import type { HTMLAttributes } from 'vue'
+import { Primitive } from 'reka-ui'
+
+const props = withDefaults(
+  defineProps<
+    PrimitiveProps & {
+      /** Custom class(es) to add to the parent */
+      class?: HTMLAttributes['class']
+      /**
+       * The variant of the item.
+       *
+       * @default "default"
+       */
+      variant?: 'default' | 'destructive'
+    }
+  >(),
+  {
+    as: 'span',
+  },
+)
+const forwarded = reactiveOmit(props, 'class')
+const styles = tv({
+  base: 'ml-auto text-xs tracking-widest',
+  variants: {
+    variant: {
+      default: 'text-muted-foreground',
+      destructive: 'text-destructive',
+    },
+  },
+})
+</script>
+
+<template>
+  <Primitive
+    data-slot="dropdown-menu-shortcut"
+    :class="styles({ class: props.class })"
+    v-bind="forwarded"
+  >
+    <slot />
+  </Primitive>
+</template>

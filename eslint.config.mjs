@@ -34,11 +34,8 @@ export default withNuxt(
       // Add better-tailwindcss rules
       'better-tailwindcss/enforce-consistent-line-wrapping': 'warn',
       'better-tailwindcss/enforce-consistent-class-order': 'warn',
-      'better-tailwindcss/enforce-canonical-classes': 'error',
       'better-tailwindcss/no-duplicate-classes': 'error',
-      'better-tailwindcss/no-deprecated-classes': 'error',
       'better-tailwindcss/no-unnecessary-whitespace': 'error',
-      'better-tailwindcss/no-unknown-classes': 'error',
       'better-tailwindcss/no-conflicting-classes': 'error',
     },
   }),

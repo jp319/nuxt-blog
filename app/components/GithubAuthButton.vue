@@ -16,15 +16,20 @@ async function signIn() {
 </script>
 
 <template>
-  <button :disabled="loading" @click="signIn">
-    Sign In with Github
+  <UiButton
+    variant="outline"
+    type="button"
+    :disabled="loading"
+    @click="signIn"
+  >
+    <LoaderCircle v-if="loading" class="size-4 animate-spin" />
     <Icon
       v-if="!loading"
-      name="mdi:github"
       class="size-4"
+      name="mdi:github"
     />
-    <LoaderCircle v-if="loading" class="size-4 animate-spin" />
-  </button>
+    <span class="ml-2">Continue with Github</span>
+  </UiButton>
 </template>
 
 <style scoped>

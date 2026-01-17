@@ -28,6 +28,10 @@ export default defineNuxtConfig({
     'motion-v/nuxt',
     '@vueuse/nuxt',
     '@nuxt/fonts',
+    '@nuxt/image',
+    'radix-vue/nuxt',
+    'vue-sonner/nuxt',
+    '@vee-validate/nuxt',
   ],
 
   eslint: {
@@ -58,6 +62,10 @@ export default defineNuxtConfig({
       from: 'tailwind-variants',
       name: 'VariantProps',
       type: true,
+    }, {
+      from: 'vue-sonner',
+      name: 'toast',
+      as: 'useSonner',
     }],
   },
 
