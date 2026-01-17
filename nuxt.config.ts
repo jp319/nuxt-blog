@@ -10,33 +10,66 @@ export default defineNuxtConfig({
       mode: 'out-in',
     },
   },
+
   experimental: {
     viewTransition: true,
   },
+
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['@/assets/css/main.css'],
+
   modules: [
     '@nuxt/ui',
     '@nuxt/eslint',
     '@nuxtjs/color-mode',
     '@nuxt/icon',
     '@pinia/nuxt',
+    'motion-v/nuxt',
+    '@vueuse/nuxt',
+    '@nuxt/fonts',
   ],
+
   eslint: {
     config: {
       standalone: false,
     },
   },
+
   vite: {
     plugins: [
       tailwindcss(),
     ],
   },
+
   colorMode: {
     classSuffix: '',
   },
+
   pinia: {
     storesDirs: ['./stores/**'],
+  },
+
+  imports: {
+    imports: [{
+      from: 'tailwind-variants',
+      name: 'tv',
+    }, {
+      from: 'tailwind-variants',
+      name: 'VariantProps',
+      type: true,
+    }],
+  },
+
+  icon: {
+    clientBundle: {
+      scan: true,
+      sizeLimitKb: 0,
+    },
+
+    mode: 'svg',
+    class: 'shrink-0',
+    fetchTimeout: 2000,
+    serverBundle: 'local',
   },
 })
