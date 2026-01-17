@@ -5,29 +5,20 @@ const { count, increment } = useCounter()
 </script>
 
 <template>
-  <UiCard class="w-full max-w-sm mx-auto">
-    <UiCardHeader>
-      <UiCardTitle>Counter Page</UiCardTitle>
-      <UiCardDescription>
-        Simple Counter Example
-      </UiCardDescription>
-    </UiCardHeader>
-    <UiCardContent class="flex flex-col items-center gap-4">
-      <p class="text-2xl">
-        Count: {{ count }}
-      </p>
-      <UiButton @click="increment">
-        Increment
-      </UiButton>
-    </UiCardContent>
-    <UiCardFooter>
-      <UiButton as-child variant="link">
-        <NuxtLink to="/">
-          Go to Index
-        </NuxtLink>
-      </UiButton>
-    </UiCardFooter>
-  </UiCard>
+  <div class="w-full flex flex-col items-center justify-center">
+    <h1 class="text-4xl font-bold mb-4">
+      Counter Page
+    </h1>
+    <div class="text-lg mb-4">
+      Current Count: {{ count }}
+    </div>
+    <button
+      class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+      @click="increment"
+    >
+      Increment
+    </button>
+  </div>
 </template>
 
 <style scoped>

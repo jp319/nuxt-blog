@@ -2,24 +2,14 @@
 </script>
 
 <template>
-  <UiCard class="w-full max-w-sm mx-auto">
-    <UiCardHeader>
-      <UiCardTitle>Dashboard Page</UiCardTitle>
-      <UiCardDescription>
-        This is the Dashboard page.
-      </UiCardDescription>
-    </UiCardHeader>
-    <UiCardContent>
-      <p>Welcome to the Dashboard page!</p>
-    </UiCardContent>
-    <UiCardFooter>
-      <UiButton as-child variant="link">
-        <NuxtLink to="/">
-          Go to Index
-        </NuxtLink>
-      </UiButton>
-    </UiCardFooter>
-  </UiCard>
+  <div class="w-full flex flex-col items-center justify-center">
+    <h1 class="text-4xl font-bold mb-4">
+      Dashboard Page
+    </h1>
+    <p class="text-lg">
+      Welcome to your dashboard!
+    </p>
+  </div>
 </template>
 
 <style scoped>

@@ -16,7 +16,7 @@ async function signIn() {
 </script>
 
 <template>
-  <UiButton :disabled="loading" @click="signIn">
+  <button :disabled="loading" @click="signIn">
     Sign In with Github
     <Icon
       v-if="!loading"
@@ -24,7 +24,7 @@ async function signIn() {
       class="h-4 w-4"
     />
     <LoaderCircle v-if="loading" class="h-4 w-4 animate-spin" />
-  </UiButton>
+  </button>
 </template>
 
 <style scoped>
