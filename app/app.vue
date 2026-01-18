@@ -4,6 +4,7 @@
 <template>
   <div>
     <NuxtRouteAnnouncer />
+    <FloatingNavBar />
     <NuxtPage />
     <UiSonner />
   </div>

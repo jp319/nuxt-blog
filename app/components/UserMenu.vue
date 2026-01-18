@@ -1,5 +1,14 @@
 <script setup lang="ts">
+import { useAuthStore } from '~~/stores/auth'
 
+const { user, signOut } = useAuthStore()
+function initials(name: string | undefined): string {
+  if (!name)
+    return ''
+  const names = name.split(' ')
+  const initials = names.map(n => n.charAt(0).toUpperCase())
+  return initials.slice(0, 2).join('')
+}
 </script>
 
 <template>
@@ -7,8 +16,8 @@
     <UiDropdownMenuTrigger as-child>
       <UiButton variant="ghost" size="icon-sm">
         <UiAvatar>
-          <UiAvatarImage src="https://behonbaker.com/icon.png" alt="Author" />
-          <UiAvatarFallback>AU</UiAvatarFallback>
+          <UiAvatarImage :src="user?.image ?? ''" alt="Author" />
+          <UiAvatarFallback>{{ initials(user?.name) }}</UiAvatarFallback>
         </UiAvatar>
       </UiButton>
     </UiDropdownMenuTrigger>
@@ -16,10 +25,10 @@
       <UiDropdownMenuLabel class="flex font-normal">
         <div class="flex flex-col space-y-1">
           <p class="text-sm leading-none font-medium">
-            Your Name
+            {{ user?.name }}
           </p>
           <p class="text-muted-foreground text-xs leading-none">
-            your@email.com
+            {{ user?.email }}
           </p>
         </div>
       </UiDropdownMenuLabel>
@@ -36,6 +45,7 @@
         title="Log out"
         shortcut="⇧⌘Q"
         variant="destructive"
+        @click="signOut"
       />
     </UiDropdownMenuContent>
   </UiDropdownMenu>

@@ -3,7 +3,6 @@
 
 <template>
   <div>
-    <FloatingNavBar />
     <SectionHero />
     <SectionFAQ />
     <SectionFooter />

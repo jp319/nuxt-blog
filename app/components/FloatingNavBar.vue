@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { AppData } from '~~/lib/app-data'
+import { useAuthStore } from '~~/stores/auth'
 
-const route = useRoute()
 const appName = AppData.APP_NAME
+const { user } = useAuthStore()
 </script>
 
 <template>
@@ -27,7 +28,7 @@ const appName = AppData.APP_NAME
         </UiNavStart>
         <UiNavGap />
         <UiNavSection>
-          <UiNavItem :to="route.path">
+          <UiNavItem to="/">
             Home
           </UiNavItem>
           <UiNavItem class="@max-[768px]/nav-provider:hidden" to="/articles">
@@ -38,6 +39,9 @@ const appName = AppData.APP_NAME
           </UiNavItem>
           <UiNavItem to="/about">
             About
+          </UiNavItem>
+          <UiNavItem to="/dashboard">
+            Dashboard
           </UiNavItem>
         </UiNavSection>
         <UiNavSpacer />
@@ -57,8 +61,13 @@ const appName = AppData.APP_NAME
             <Icon name="lucide:rss" />
           </UiButton>
           <UiNavSeparator />
-          <!-- <UserMenu /> -->
-          <AuthButton icon-only />
+          <UserMenu
+            v-if="user"
+          />
+          <AuthButton
+            v-if="!user"
+            icon-only
+          />
         </UiNavSection>
       </UiNav>
       <UiNavMobile>
@@ -79,8 +88,12 @@ const appName = AppData.APP_NAME
           <Icon name="lucide:rss" />
         </UiButton>
         <UiNavSeparator class="mr-2.5" />
-        <!-- <UserMenu /> -->
-        <AuthButton />
+        <UserMenu
+          v-if="user"
+        />
+        <AuthButton
+          v-if="!user"
+        />
       </UiNavMobile>
     </UiNavProvider>
   </div>
