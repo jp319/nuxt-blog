@@ -3,7 +3,7 @@ import { AppData } from '~~/lib/app-data'
 import { useAuthStore } from '~~/stores/auth'
 
 const appName = AppData.APP_NAME
-const { user } = useAuthStore()
+const { user } = await useAuthStore()
 </script>
 
 <template>
@@ -40,9 +40,6 @@ const { user } = useAuthStore()
           <UiNavItem to="/about">
             About
           </UiNavItem>
-          <UiNavItem to="/dashboard">
-            Dashboard
-          </UiNavItem>
         </UiNavSection>
         <UiNavSpacer />
         <UiNavSection class="max-md:hidden">
@@ -59,6 +56,24 @@ const { user } = useAuthStore()
             aria-label="Subscribe to RSS"
           >
             <Icon name="lucide:rss" />
+          </UiButton>
+          <UiButton
+            v-if="user"
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Dashboard"
+            as-child
+          >
+            <UiTooltip disable-closing-trigger>
+              <UiTooltipTrigger as-child>
+                <UiNavItem to="/dashboard">
+                  <Icon name="lucide:gauge" />
+                </UiNavItem>
+              </UiTooltipTrigger>
+              <UiTooltipContent>
+                <p>Dashboard</p>
+              </UiTooltipContent>
+            </UiTooltip>
           </UiButton>
           <UiNavSeparator />
           <UserMenu

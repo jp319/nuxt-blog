@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~~/stores/auth'
 
-const { user, signOut } = useAuthStore()
+const { user, signOut } = await useAuthStore()
 function initials(name: string | undefined): string {
   if (!name)
     return ''

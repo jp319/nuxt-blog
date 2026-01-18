@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuthStore } from '~~/stores/auth'
 
-const { loading, signIn } = useAuthStore()
+const { loading, signIn } = await useAuthStore()
 </script>
 
 <template>

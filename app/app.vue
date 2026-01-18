@@ -2,12 +2,9 @@
 </script>
 
 <template>
-  <div>
-    <NuxtRouteAnnouncer />
-    <FloatingNavBar />
+  <NuxtLayout>
     <NuxtPage />
-    <UiSonner />
-  </div>
+  </NuxtLayout>
 </template>
 
 <style>
