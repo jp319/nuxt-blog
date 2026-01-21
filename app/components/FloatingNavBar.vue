@@ -75,6 +75,7 @@ const { user } = await useAuthStore()
               </UiTooltipContent>
             </UiTooltip>
           </UiButton>
+          <ModeToggle />
           <UiNavSeparator />
           <UserMenu
             v-if="user"

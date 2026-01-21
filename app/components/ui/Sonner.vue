@@ -4,7 +4,7 @@
     :visible-toasts="5"
     close-button
     :duration="7000"
-    :theme="$colorMode.value == 'dark' ? 'dark' : 'light'"
+    :theme="$colorMode.value === 'dark' ? 'dark' : 'light'"
     :style="{
       '--normal-bg': 'var(--popover)',
       '--normal-text': 'var(--popover-foreground)',

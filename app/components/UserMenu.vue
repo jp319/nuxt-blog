@@ -1,5 +1,20 @@
 <script setup lang="ts">
+import type { DropdownMenuContentProps } from 'reka-ui'
 import { useAuthStore } from '~~/stores/auth'
+
+const props = withDefaults(defineProps<{
+  isSidebar?: boolean
+  isMobile?: boolean
+}>(), {
+  isSidebar: false,
+  isMobile: false,
+})
+
+const side = ref<DropdownMenuContentProps['side']>(props.isMobile ? 'bottom' : 'right')
+
+if (!props.isSidebar) {
+  side.value = 'bottom'
+}
 
 const { user, signOut } = await useAuthStore()
 function initials(name: string | undefined): string {
@@ -14,14 +29,46 @@ function initials(name: string | undefined): string {
 <template>
   <UiDropdownMenu>
     <UiDropdownMenuTrigger as-child>
-      <UiButton variant="ghost" size="icon-sm">
+      <UiButton
+        v-if="!props.isSidebar"
+        variant="ghost"
+        size="icon-sm"
+      >
         <UiAvatar>
-          <UiAvatarImage :src="user?.image ?? ''" alt="Author" />
+          <UiAvatarImage :src="user?.image ?? ''" :alt="user?.name" />
           <UiAvatarFallback>{{ initials(user?.name) }}</UiAvatarFallback>
         </UiAvatar>
       </UiButton>
+      <UiSidebarMenuButton
+        v-if="props.isSidebar"
+        size="lg"
+        class="
+          data-[state=open]:bg-sidebar-accent
+          data-[state=open]:text-sidebar-accent-foreground
+        "
+      >
+        <UiAvatar class="size-8 rounded-lg">
+          <UiAvatarImage :src="user?.image ?? ''" :alt="user?.name" />
+          <UiAvatarFallback class="rounded-lg">
+            {{ initials(user?.name) }}
+          </UiAvatarFallback>
+        </UiAvatar>
+        <div class="grid flex-1 text-left text-sm leading-tight">
+          <span class="truncate font-semibold">{{ user?.name }}</span>
+          <span class="truncate text-xs">{{ user?.email }}</span>
+        </div>
+        <Icon name="lucide:chevrons-up-down" class="ml-auto size-4" />
+      </UiSidebarMenuButton>
     </UiDropdownMenuTrigger>
-    <UiDropdownMenuContent class="w-52" align="end">
+    <UiDropdownMenuContent
+      :class="{
+        'w-52': !props.isSidebar,
+        'w-(--reka-dropdown-menu-trigger-width) min-w-56 rounded-lg': props.isSidebar,
+      }"
+      align="end"
+      :side="side"
+      :side-offset="props.isSidebar ? 4 : 0"
+    >
       <UiDropdownMenuLabel class="flex font-normal">
         <div class="flex flex-col space-y-1">
           <p class="text-sm leading-none font-medium">

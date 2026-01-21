@@ -45,8 +45,8 @@ const styles = tv({
   >
     <slot>
       <Icon
-        :name="state == 'indeterminate' ? indeterminateIcon : icon"
-        :class="[state == 'indeterminate' ? 'size-3' : 'size-3.5']"
+        :name="state === 'indeterminate' ? indeterminateIcon : icon"
+        :class="[state === 'indeterminate' ? 'size-3' : 'size-3.5']"
       />
     </slot>
   </CheckboxIndicator>
